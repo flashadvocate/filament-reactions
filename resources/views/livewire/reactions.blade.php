@@ -1,7 +1,7 @@
 <div
     x-data="{ pickerOpen: false }"
     x-on:click.away="pickerOpen = false"
-    style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0;"
+    class="flex flex-wrap items-center gap-1.5 py-2"
 >
     @foreach ($summary as $emoji => $data)
         <button
@@ -9,53 +9,45 @@
             wire:click="toggle('{{ $emoji }}')"
             title="{{ implode(', ', $data['reactor_names']) }}"
             @class([
-                'fi-reaction-pill',
-                'fi-reaction-active' => $data['reacted_by_current_user'],
+                'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-sm leading-snug cursor-pointer border transition-all duration-150',
+                'bg-blue-500/15 border-blue-500/40 text-blue-500' => $data['reacted_by_current_user'],
+                'bg-gray-500/10 border-gray-500/25 text-gray-500 dark:bg-gray-400/10 dark:border-gray-400/25 dark:text-gray-400' => ! $data['reacted_by_current_user'],
             ])
-            style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
-                   border-radius: 9999px; font-size: 14px; line-height: 1.4; cursor: pointer;
-                   border: 1px solid; transition: all 150ms;
-                   {{ $data['reacted_by_current_user']
-                       ? 'background: rgb(59 130 246 / 0.15); border-color: rgb(59 130 246 / 0.4); color: rgb(59 130 246);'
-                       : 'background: rgb(107 114 128 / 0.1); border-color: rgb(107 114 128 / 0.25); color: rgb(107 114 128);' }}"
         >
-            <span style="font-family: 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;">{{ $emoji }}</span>
-            <span style="font-size: 12px; font-weight: 500; min-width: 8px; text-align: center;">{{ $data['count'] }}</span>
+            <span class="font-emoji">{{ $emoji }}</span>
+            <span class="text-xs font-medium min-w-[8px] text-center">{{ $data['count'] }}</span>
         </button>
     @endforeach
 
-    <div style="position: relative;">
+    <div class="relative">
         <button
             type="button"
             x-on:click.prevent.stop="pickerOpen = !pickerOpen"
             title="Add reaction"
-            style="display: inline-flex; align-items: center; justify-content: center;
-                   width: 28px; height: 28px; border-radius: 9999px; font-size: 14px;
-                   cursor: pointer; border: 1px dashed rgb(156 163 175 / 0.5);
-                   background: transparent; color: rgb(156 163 175); transition: all 150ms;"
-            onmouseover="this.style.borderColor='rgb(107 114 128)';this.style.color='rgb(107 114 128)';"
-            onmouseout="this.style.borderColor='rgb(156 163 175 / 0.5)';this.style.color='rgb(156 163 175)';"
+            class="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm cursor-pointer
+                   border border-dashed border-gray-400/50 bg-transparent text-gray-400
+                   hover:border-gray-500 hover:text-gray-500
+                   dark:border-gray-500/50 dark:text-gray-500
+                   dark:hover:border-gray-400 dark:hover:text-gray-400
+                   transition-all duration-150"
         >+</button>
 
         <div
             x-show="pickerOpen"
             x-cloak
             x-transition
-            style="position: absolute; bottom: 100%; left: 0; margin-bottom: 4px; z-index: 50;
-                   background: white; border: 1px solid rgb(229 231 235); border-radius: 8px;
-                   padding: 4px; display: flex; gap: 2px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);"
-            class="dark:bg-gray-800 dark:border-gray-700"
+            class="absolute bottom-full left-0 mb-1 z-50 rounded-lg p-1 flex gap-0.5 shadow-md
+                   bg-white border border-gray-200
+                   dark:bg-gray-800 dark:border-gray-700"
         >
             @foreach (config('filament-reactions.allowed', []) as $emoji)
                 <button
                     type="button"
                     wire:click="toggle('{{ $emoji }}')"
                     x-on:click="pickerOpen = false"
-                    style="padding: 4px 6px; border-radius: 4px; cursor: pointer;
-                           font-size: 18px; border: none; background: transparent;
-                           line-height: 1; transition: background 150ms;"
-                    onmouseover="this.style.background='rgb(243 244 246)';"
-                    onmouseout="this.style.background='transparent';"
+                    class="px-1.5 py-1 rounded cursor-pointer text-lg border-none bg-transparent leading-none
+                           transition-colors duration-150
+                           hover:bg-gray-100 dark:hover:bg-gray-700"
                 >{{ $emoji }}</button>
             @endforeach
         </div>
