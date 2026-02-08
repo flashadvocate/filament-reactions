@@ -1,0 +1,24 @@
+{
+    "name": "flashadvocate/filament-reactions",
+    "description": "Emoji reaction pills for Filament resource pages",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Flashadvocate\\FilamentReactions\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "spatie/laravel-package-tools": "^1.18",
+        "livewire/livewire": "^3.5|^4.0",
+        "filament/support": "^3.2|^4.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Flashadvocate\\FilamentReactions\\FilamentReactionsServiceProvider"
+            ]
+        }
+    }
+}
