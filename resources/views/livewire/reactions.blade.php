@@ -3,7 +3,6 @@
         pickerOpen: false,
         get dark() { return document.documentElement.matches('.dark') }
     }"
-    x-on:click.away="pickerOpen = false"
     style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0;"
 >
     @foreach ($summary as $emoji => $data)
@@ -23,7 +22,7 @@
         </button>
     @endforeach
 
-    <div style="display: inline-flex; align-items: center; gap: 2px;">
+    <div x-on:click.outside="pickerOpen = false" style="display: inline-flex; align-items: center; gap: 2px;">
         <button
             type="button"
             x-on:click.prevent.stop="pickerOpen = !pickerOpen"
